@@ -23,13 +23,13 @@ export default class ABSViewProperties {
 
   public constructor( tandem: Tandem ) {
 
-    this.viewModeProperty = new StringUnionProperty( 'particles', {
+    this.viewModeProperty = new StringUnionProperty( 'hideViews', {
       validValues: ViewModeValues,
       tandem: tandem.createTandem( 'viewModeProperty' ),
       phetioFeatured: true
     } );
 
-    this.toolModeProperty = new StringUnionProperty( 'pHMeter', {
+    this.toolModeProperty = new StringUnionProperty( 'conductivityTester', {
       validValues: ToolModeValues,
       tandem: tandem.createTandem( 'toolModeProperty' ),
       phetioFeatured: true

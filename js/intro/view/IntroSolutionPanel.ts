@@ -9,7 +9,7 @@
  */
 
 import PhetFont from '../../../../scenery-phet/js/PhetFont.js';
-import { AlignBox, AlignGroup, HBox, Node, RichText, Text, VBox } from '../../../../scenery/js/imports.js';
+import { AlignBox, AlignGroup, Node, Text, VBox } from '../../../../scenery/js/imports.js';
 import AquaRadioButtonGroup, { AquaRadioButtonGroupItem } from '../../../../sun/js/AquaRadioButtonGroup.js';
 import Panel, { PanelOptions } from '../../../../sun/js/Panel.js';
 import acidBaseSolutions from '../../acidBaseSolutions.js';
@@ -19,8 +19,6 @@ import Tandem from '../../../../tandem/js/Tandem.js';
 import TReadOnlyProperty from '../../../../axon/js/TReadOnlyProperty.js';
 import { combineOptions } from '../../../../phet-core/js/optionize.js';
 import { ParticleKey } from '../../common/model/solutions/Particle.js';
-import createParticleNode from '../../common/view/createParticleNode.js';
-import PatternStringProperty from '../../../../axon/js/PatternStringProperty.js';
 import AqueousSolution from '../../common/model/solutions/AqueousSolution.js';
 import IntroModel from '../model/IntroModel.js';
 
@@ -30,6 +28,12 @@ export default class IntroSolutionPanel extends Panel {
 
     const options = combineOptions<PanelOptions>( {}, ABSConstants.PANEL_OPTIONS, {
       tandem: tandem,
+      fill: '#EAF6F8',
+      stroke: '#007F91',
+      lineWidth: 1.5,
+      cornerRadius: 12,
+      xMargin: 22,
+      yMargin: 18,
       visiblePropertyOptions: {
         phetioFeatured: true
       }
@@ -37,7 +41,8 @@ export default class IntroSolutionPanel extends Panel {
 
     // title
     const titleText = new Text( AcidBaseSolutionsStrings.solutionStringProperty, {
-      font: ABSConstants.TITLE_FONT,
+      font: new PhetFont( { size: 22, weight: 'bold' } ),
+      fill: '#007F91',
       maxWidth: 180 // determined empirically
     } );
 
@@ -88,7 +93,7 @@ export default class IntroSolutionPanel extends Panel {
     ];
 
     const radioButtonGroup = new AquaRadioButtonGroup<AqueousSolution>( model.mutableSolutionProperty, radioButtonGroupItems, {
-      spacing: 8,
+      spacing: 14,
       align: 'left',
       radioButtonOptions: {
         radius: 7
@@ -100,7 +105,7 @@ export default class IntroSolutionPanel extends Panel {
     } );
 
     const content = new VBox( {
-      spacing: 8,
+      spacing: 14,
       align: 'left',
       children: [ titleText, radioButtonGroup ]
     } );
@@ -115,32 +120,15 @@ export default class IntroSolutionPanel extends Panel {
 function createRadioButtonLabel( solutionNameProperty: TReadOnlyProperty<string>, formula: string,
                                  key: ParticleKey, labelsAlignGroup: AlignGroup, tandem: Tandem ): Node {
 
-  // Combine the solution's name and formula
-  const stringProperty = new PatternStringProperty( AcidBaseSolutionsStrings.patternSolutionNameFormulaStringProperty, {
-    solutionName: solutionNameProperty,
-    formula: formula
-  }, {
-    tandem: tandem.createTandem( RichText.STRING_PROPERTY_TANDEM_NAME )
+  const text = new Text( solutionNameProperty, {
+    font: new PhetFont( 20 ),
+    fill: '#193D45',
+    maxWidth: 180
   } );
 
-  const text = new RichText( stringProperty, {
-    font: new PhetFont( 12 ),
-    maxWidth: 145 // determined empirically
-  } );
-
-  // Create the particle's icon
-  const particleNode = createParticleNode( key );
-
-  const hBox = new HBox( {
-    spacing: 10,
-    children: [ text, particleNode ]
-  } );
-
-  // So that all labels have the same effective size, and to prevent text and particleNode from getting spaced
-  // out by AquaRadioButtonGroup.
-  return new AlignBox( hBox, {
+  return new AlignBox( text, {
     group: labelsAlignGroup,
-    xAlign: 'left'
+    xAlign: 'right'
   } );
 }
 

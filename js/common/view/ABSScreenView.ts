@@ -116,6 +116,10 @@ export default class ABSScreenView extends ScreenView {
     const toolsRadioButtonGroup = new ToolsRadioButtonGroup( this.viewProperties.toolModeProperty,
       tandem.createTandem( 'toolsRadioButtonGroup' ) );
 
+    viewsPanel.visible = false;
+    toolsRadioButtonGroup.visible = false;
+    reactionEquationNode.visible = false;
+
     const panelsParent = new VBox( {
       children: [ solutionPanel, viewsPanel ],
       align: 'center',

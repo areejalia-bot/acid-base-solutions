@@ -12,7 +12,6 @@ import simLauncher from '../../joist/js/simLauncher.js';
 import Tandem from '../../tandem/js/Tandem.js';
 import AcidBaseSolutionsStrings from './AcidBaseSolutionsStrings.js';
 import IntroScreen from './intro/IntroScreen.js';
-import MySolutionScreen from './mysolution/MySolutionScreen.js';
 import PreferencesModel from '../../joist/js/preferences/PreferencesModel.js';
 import ABSPreferencesNode from './common/view/ABSPreferencesNode.js';
 
@@ -21,8 +20,7 @@ simLauncher.launch( () => {
   const titleStringProperty = AcidBaseSolutionsStrings[ 'acid-base-solutions' ].titleStringProperty;
 
   const screens = [
-    new IntroScreen( Tandem.ROOT.createTandem( 'introScreen' ) ),
-    new MySolutionScreen( Tandem.ROOT.createTandem( 'mySolutionScreen' ) )
+    new IntroScreen( Tandem.ROOT.createTandem( 'introScreen' ) )
   ];
 
   const sim = new Sim( titleStringProperty, screens, {
